@@ -6,6 +6,7 @@ import '@fontsource/barlow-condensed/700.css';
 import { createAudio } from './audio.js';
 import { createGame } from './game.js';
 import { createHud } from './hud.js';
+import { PAD } from 'madness-engine/gamepad';
 import { createInput } from 'madness-engine/input';
 import { isBaked, preload, ready, SCULPTED, startupJobs } from './models/library.js';
 import { createLoading } from 'madness-engine/venue/loading';
@@ -46,6 +47,17 @@ hud.pauseButton.addEventListener('pausebutton', () => game?.pause(!game.paused))
 input = createInput(view, {
   // Rev: Space or Shift, the pad's A, X and triggers, and the REV button on a touch screen (`setRev`).
   boost: { pad: [0, 2, 7, 6] },
+  // The pad's own presses: Start pauses, the right stick pressed puts the view back, and in the
+  // menus the stick or d-pad moves between the buttons, A presses one and B goes back (`hud.navigate`).
+  padPresses: (b, sx, sy, pad) => {
+    const [x, y] = pad.left;
+    return {
+      pause: b(PAD.start), home: b(PAD.rs),
+      menuOk: b(PAD.south), menuBack: b(PAD.east),
+      menuUp: b(PAD.up) || y > 0.6, menuDown: b(PAD.down) || y < -0.6,
+      menuLeft: b(PAD.left) || x < -0.6, menuRight: b(PAD.right) || x > 0.6,
+    };
+  },
   anchor: () => game?.rockOnScreen(view.getBoundingClientRect()),
 });
 

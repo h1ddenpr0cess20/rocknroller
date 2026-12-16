@@ -434,6 +434,8 @@ export function createGame({ stage, hud, input, audio, storage, loading }) {
       if (p === 'pause' && (state === 'play' || state === 'ready' || state === 'lost')) setPaused(!paused);
       else if (p === 'pause' && paused) setPaused(false);
       if (p === 'start' && state === 'title' && hud.screen === 'title') startVenue(null);
+      // The pad in the menus: whatever screen is up (the title, the tour, the review, pause) takes it.
+      if (p.startsWith('menu') && (paused || state !== 'play')) hud.navigate(p);
     }
     if (paused) {
       audio.rolling(0, false);
