@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { across, branch, wallTile } from 'madness-engine/venue/helpers';
+import { across, branch, wallTile } from 'madness-classics/venue/helpers';
 
 /**
  * Act 2: The Rehearsal Rooms. A converted warehouse cut up into practice

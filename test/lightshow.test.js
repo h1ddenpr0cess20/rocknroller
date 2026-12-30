@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { createGig } from '../src/gig.js';
-import { colorAt, levelAt, mountSign, neonWidth, spotTarget, STROBE_MAX_HZ, strobeAt } from 'madness-engine/scenery/lightshow.rocknroller';
+import { colorAt, levelAt, mountSign, neonWidth, spotTarget, STROBE_MAX_HZ, strobeAt } from 'madness-classics/scenery/lightshow.rocknroller';
 import * as GFX from 'madness-engine/gfx';
 import { VENUES } from '../src/venues/index.js';
 

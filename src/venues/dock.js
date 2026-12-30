@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { across, backTile, barred, branch, center, flat, frontHeading, toBack, wallTile, wash } from 'madness-engine/venue/helpers';
+import { across, backTile, barred, branch, center, flat, frontHeading, toBack, wallTile, wash } from 'madness-classics/venue/helpers';
 
 /**
  * Act 5: The Loading Dock. The back of the house, where the gear comes in

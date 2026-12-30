@@ -5,9 +5,9 @@
  *   node scripts/bake.js            every model and prop, close-up and board detail
  *   node scripts/bake.js rat 1      one model at one detail
  */
-import { CHARACTERS } from 'madness-engine/characters';
+import { CHARACTERS } from 'madness-classics/characters';
 import { bake } from 'madness-engine/models/model';
-import { PROPS as ALL_PROPS } from 'madness-engine/props';
+import { PROPS as ALL_PROPS } from 'madness-classics/props';
 import { CAST } from '../src/models/cast/index.js';
 import { PROPS } from '../src/models/props/index.js';
 

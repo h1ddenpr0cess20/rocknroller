@@ -1,13 +1,13 @@
-import arena from 'madness-engine/moods/arena';
-import club from 'madness-engine/moods/club';
-import dive from 'madness-engine/moods/dive';
-import dock from 'madness-engine/moods/dock';
-import festival from 'madness-engine/moods/festival';
-import garage from 'madness-engine/moods/garage';
-import opera from 'madness-engine/moods/opera';
-import rehearsal from 'madness-engine/moods/rehearsal';
-import stadium from 'madness-engine/moods/stadium';
-import studio from 'madness-engine/moods/studio';
+import arena from 'madness-classics/moods/arena';
+import club from 'madness-classics/moods/club';
+import dive from 'madness-classics/moods/dive';
+import dock from 'madness-classics/moods/dock';
+import festival from 'madness-classics/moods/festival';
+import garage from 'madness-classics/moods/garage';
+import opera from 'madness-classics/moods/opera';
+import rehearsal from 'madness-classics/moods/rehearsal';
+import stadium from 'madness-classics/moods/stadium';
+import studio from 'madness-classics/moods/studio';
 
 /**
  * Each venue's mood, in the order of the tour (`venues/index.js`): its

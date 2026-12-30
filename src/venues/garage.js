@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { across, backTile, barred, flat, loop, pick } from 'madness-engine/venue/helpers';
+import { across, backTile, barred, flat, loop, pick } from 'madness-classics/venue/helpers';
 
 /**
  * Act 1: The Garage. Where Rock starts. A two-car garage with a band in it

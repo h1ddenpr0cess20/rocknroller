@@ -1,7 +1,7 @@
-import { bill } from 'madness-engine/textures/venue';
-import { createExit as exit } from 'madness-engine/venue/scenery';
+import { bill } from 'madness-classics/textures/venue';
+import { createExit as exit } from 'madness-classics/venue/scenery';
 
-export { createVenueMeshes } from 'madness-engine/venue/scenery';
+export { createVenueMeshes } from 'madness-classics/venue/scenery';
 
 // The rock clubs' posters: the bands every venue has had on its walls, two words of each to fit; staff only on the shutters.
 bill({
