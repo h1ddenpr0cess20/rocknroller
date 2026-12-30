@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { backTile, branch, center, flat, toBack, wallTile, wash } from 'madness-engine/venue/helpers';
+import { backTile, branch, center, flat, toBack, wallTile, wash } from 'madness-classics/venue/helpers';
 
 /**
  * Act 10: The Stadium. The last night of the tour. Floodlights, a sky

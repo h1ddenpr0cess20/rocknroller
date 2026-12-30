@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { goals, RECORDS, stars } from '../src/rating.js';
-import { closingSpeed, CRIT, resolveImpact } from 'madness-engine/venue/smash';
+import { closingSpeed, CRIT, resolveImpact } from 'madness-classics/venue/smash';
 import { createStorage } from '../src/storage.js';
 import { FOES } from '../src/foes.js';
 

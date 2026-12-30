@@ -9,7 +9,7 @@ import { createHud } from './hud.js';
 import { PAD } from 'madness-engine/gamepad';
 import { createInput } from 'madness-engine/input';
 import { isBaked, preload, ready, SCULPTED, startupJobs } from './models/library.js';
-import { createLoading } from 'madness-engine/venue/loading';
+import { createLoading } from 'madness-classics/venue/loading';
 import { createStage } from './stage.js';
 import { createStorage } from './storage.js';
 

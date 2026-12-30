@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { backTile, branch, center, flat, toBack, wallTile, wash } from 'madness-engine/venue/helpers';
+import { backTile, branch, center, flat, toBack, wallTile, wash } from 'madness-classics/venue/helpers';
 
 /**
  * Act 9: The Arena. Twenty thousand seats, and Rock has to go round all of

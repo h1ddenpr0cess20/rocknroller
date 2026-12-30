@@ -1,8 +1,8 @@
 import { createActors } from './actors.js';
-import { createGig as create } from 'madness-engine/venue/gig';
+import { createGig as create } from 'madness-classics/venue/gig';
 import { loadVenue } from './venues/index.js';
 
-export * from 'madness-engine/venue/gig';
+export * from 'madness-classics/venue/gig';
 
 /** What each kind of pickup does in this game. */
 export const PICKUPS = Object.freeze({
