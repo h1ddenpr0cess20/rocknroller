@@ -136,6 +136,7 @@ export function createHud(root, { onStart, onResume, onRestart, onQuit, onNext, 
       </div>
       <p class="help">
         <span class="keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>WASD</kbd> roll · <kbd>Space</kbd> rev · <kbd>Q</kbd><kbd>E</kbd> turn the view · wheel zoom · <kbd>P</kbd> pause</span>
+        <span class="keys pad">a controller: left stick rolls · <kbd>A</kbd> revs · right stick turns · <kbd>LB</kbd><kbd>RB</kbd> zoom · <kbd>Start</kbd> pauses · <kbd>A</kbd> <kbd>B</kbd> in the menus</span>
         <span class="touch">hold a finger and roll toward it · REV button to charge · two fingers to turn and zoom</span>
         <span>run into people at speed. it's what rocks do.</span>
       </p>
@@ -275,10 +276,84 @@ export function createHud(root, { onStart, onResume, onRestart, onQuit, onNext, 
     mapCtx.fill();
   }
 
+  // The pad in the menus: a highlight on one of the screen's buttons, moved with the stick or the d-pad.
+  let padFocus = null;
+  const PAD_MOVES = { menuUp: [0, -1], menuDown: [0, 1], menuLeft: [-1, 0], menuRight: [1, 0] };
+  const padItems = (s) => [...s.querySelectorAll('button, input[type=range], label.toggle')]
+    .filter((e) => !e.disabled && !e.hidden && e.offsetParent !== null);
+  const highlight = (e) => {
+    padFocus?.classList.remove('pad-focus');
+    padFocus = e;
+    if (!e) return;
+    e.classList.add('pad-focus');
+    (e.matches('label') ? e.querySelector('input') ?? e : e).focus({ preventScroll: true });
+    e.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  };
+  const middle = (e) => {
+    const r = e.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+  };
+
   const api = {
     saved: { venues: {}, reached: 0, settings: { music: 0.8, sfx: 0.9, flashing: true } },
     get bannerShown() { return shown; },
     muteButton, pauseButton,
+
+    /**
+     * A press from the pad on whatever screen is up (`menuUp`, `menuDown`,
+     * `menuLeft`, `menuRight`, `menuOk`, `menuBack`): the stick and d-pad
+     * move the highlight to the nearest button that way (or slide a
+     * slider), A presses it, B goes back. The first press picks the screen's
+     * main button, and A on it presses it straight away. Whether a screen
+     * took it.
+     */
+    navigate(press) {
+      const name = this.screen;
+      const s = name && screens[name];
+      if (!s) return false;
+      if (press === 'menuBack') {
+        if (name === 'tour' || name === 'settings') api.back();
+        else if (name === 'pause') onResume?.();
+        else return false;
+        return true;
+      }
+      const items = padItems(s);
+      if (!items.length) return false;
+      let cur = items.includes(padFocus) ? padFocus : null;
+      if (!cur) {
+        const focused = items.find((e) => e === document.activeElement || e.contains(document.activeElement));
+        const main = focused ?? items.find((e) => e.matches('.btn:not(.alt), .venue')) ?? items[0];
+        highlight(main);
+        if (press !== 'menuOk') return true;
+        cur = main;
+      }
+      if (press === 'menuOk') {
+        if (cur.matches('input[type=range]')) return true;
+        cur.click();
+        return true;
+      }
+      const move = PAD_MOVES[press];
+      if (!move) return false;
+      if (cur.matches('input[type=range]') && move[0]) {
+        const step = Number(cur.step) || 0.05;
+        cur.value = String(Math.min(Number(cur.max), Math.max(Number(cur.min), Number(cur.value) + move[0] * step)));
+        cur.dispatchEvent(new Event('input', { bubbles: true }));
+        return true;
+      }
+      const [cx, cy] = middle(cur);
+      let best = null, bestScore = Infinity;
+      for (const e of items) {
+        if (e === cur) continue;
+        const [x, y] = middle(e);
+        const dx = x - cx, dy = y - cy;
+        const along = dx * move[0] + dy * move[1];
+        if (along <= 4) continue;
+        const score = along + Math.abs(dx * move[1] - dy * move[0]) * 2;
+        if (score < bestScore) { best = e; bestScore = score; }
+      }
+      if (best) highlight(best);
+      return true;
+    },
 
     /** Which screen is up, if any. */
     get screen() { return Object.entries(screens).find(([, s]) => !s.hidden)?.[0] ?? null; },

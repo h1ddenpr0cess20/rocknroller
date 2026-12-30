@@ -208,14 +208,17 @@ kbd {
   transition: transform 0.08s, box-shadow 0.08s, filter 0.12s;
 }
 .btn > span { display: inline-block; transform: skewX(8deg); }
-.btn:hover, .btn:focus-visible { filter: brightness(1.15); outline: none; box-shadow: 0 0 0 2px #fff inset, 0 0 40px rgba(255,45,149,0.9), 0 6px 0 #6e0a3c; }
+.btn:hover, .btn:focus-visible, .btn.pad-focus { filter: brightness(1.15); outline: none; box-shadow: 0 0 0 2px #fff inset, 0 0 40px rgba(255,45,149,0.9), 0 6px 0 #6e0a3c; }
 .btn:active { transform: skewX(-8deg) translateY(4px); box-shadow: 0 0 0 2px #fff inset, 0 0 26px rgba(255,45,149,0.55), 0 2px 0 #6e0a3c; }
 .btn.alt { background: linear-gradient(180deg, #1c1830, #100d1c); box-shadow: 0 0 0 2px var(--cyan) inset, 0 0 20px rgba(45,226,255,0.35), 0 6px 0 #05060c; color: var(--cyan); font-size: 20px; min-width: 200px; }
-.btn.alt:hover, .btn.alt:focus-visible { box-shadow: 0 0 0 2px var(--cyan) inset, 0 0 34px rgba(45,226,255,0.7), 0 6px 0 #05060c; }
+.btn.alt:hover, .btn.alt:focus-visible, .btn.alt.pad-focus { box-shadow: 0 0 0 2px var(--cyan) inset, 0 0 34px rgba(45,226,255,0.7), 0 6px 0 #05060c; }
 .btn.small { font-size: 18px; min-width: 0; padding: 8px 22px 6px; }
 
 .help { margin-top: 18px; display: grid; gap: 4px; font-size: clamp(14px, 1.5vw, 17px); color: var(--dim); letter-spacing: 0.04em; }
 .help .touch { display: none; }
+.help .pad { display: block; margin-top: 4px; }
+/* The pad's highlight on a slider: a ring round its row. */
+.setting input[type=range].pad-focus { outline: 2px solid var(--sun-hi, currentColor); outline-offset: 4px; border-radius: 4px; }
 @media (pointer: coarse) { .help .keys { display: none; } .help .touch { display: block; } }
 .best { margin-top: 6px; color: var(--yellow); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; font-size: 14px; }
 
@@ -230,7 +233,7 @@ kbd {
   transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
 }
 .venue::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 9px); }
-.venue:hover:not(:disabled), .venue:focus-visible { transform: translateY(-3px) rotate(-0.4deg); border-color: var(--pink); box-shadow: 0 0 24px rgba(255,45,149,0.4); outline: none; }
+.venue:hover:not(:disabled), .venue:focus-visible, .venue.pad-focus { transform: translateY(-3px) rotate(-0.4deg); border-color: var(--pink); box-shadow: 0 0 24px rgba(255,45,149,0.4); outline: none; }
 .venue:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.7); }
 .venue .num { font-family: var(--display); font-size: 40px; line-height: 1; color: rgba(255,255,255,0.18); position: absolute; right: 10px; top: 4px; }
 .venue .name { font-family: var(--display); font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.05; z-index: 1; padding-right: 36px; }
@@ -281,7 +284,7 @@ kbd {
 .toggle i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
 .toggle input:checked + i { background: var(--pink); }
 .toggle input:checked + i::after { transform: translateX(24px); }
-.toggle input:focus-visible + i { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.toggle input:focus-visible + i, .toggle.pad-focus i { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 .corner { position: fixed; right: calc(14px + var(--safe-r)); bottom: calc(14px + var(--safe-b)); display: flex; gap: 8px; z-index: 5; }
 .corner button {
