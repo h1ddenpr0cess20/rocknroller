@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { createBand, LOOKAHEAD, THEMES } from 'madness-engine/music/band.rocknroller';
+import { createBand, LOOKAHEAD, THEMES } from 'madness-classics/music/band.rocknroller';
 
 /**
  * An AudioContext that plays nothing: every node takes connections and

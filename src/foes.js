@@ -1,6 +1,6 @@
 import { CAST } from './models/cast/index.js';
 import { isBaked, ready } from './models/library.js';
-import { createFoeMeshes } from 'madness-engine/venue/foemesh';
+import { createFoeMeshes } from 'madness-classics/venue/foemesh';
 
 /**
  * Who is in the way: the annoying people you find at a gig. Each has how it
@@ -59,7 +59,7 @@ export const FOES = Object.freeze({
   headliner: { name: 'The Headliner', blurb: 'Has a flying V, platform boots and no idea who you are. Stamps.', move: 'walk', toughness: 10, power: 12, hype: 1500, radius: 1.04, speed: 1.6, boss: true, hp: 70, tactic: 'stomp' },
 });
 
-export { BOARD_DETAIL, FLIGHT, KNOCKED_OUT, STRIKE } from 'madness-engine/venue/foemesh';
+export { BOARD_DETAIL, FLIGHT, KNOCKED_OUT, STRIKE } from 'madness-classics/venue/foemesh';
 
 /** A foe to look at: the engine's mesh, with this game's roster and cast. */
 export const { createFoeMesh } = createFoeMeshes({ foes: FOES, cast: CAST, isBaked, ready });

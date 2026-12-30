@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { across, backTile, branch, center, flat, wallTile, wash } from 'madness-engine/venue/helpers';
+import { across, backTile, branch, center, flat, wallTile, wash } from 'madness-classics/venue/helpers';
 
 /**
  * Act 8: The Festival. Day three, golden hour, and no walls to speak of:

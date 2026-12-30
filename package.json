@@ -23,6 +23,7 @@
   "dependencies": {
     "@fontsource/anton": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
+    "madness-classics": "github:h1ddenpr0cess20/madness-classics",
     "madness-engine": "github:h1ddenpr0cess20/madness-engine"
   }
 }

@@ -1,12 +1,12 @@
 import { createEffects } from './effects.js';
 import { createGig, PROP_HYPE, putBack, resultOf, STEP, stepGig, toGround } from './gig.js';
-import { comboAt, earn, windowLeft } from 'madness-engine/venue/hype';
-import { HARM } from 'madness-engine/venue/integrity';
-import { createLightshow } from 'madness-engine/scenery/lightshow.rocknroller';
-import { createProps } from 'madness-engine/scenery/gear/decor';
+import { comboAt, earn, windowLeft } from 'madness-classics/venue/hype';
+import { HARM } from 'madness-classics/venue/integrity';
+import { createLightshow } from 'madness-classics/scenery/lightshow.rocknroller';
+import { createProps } from 'madness-classics/scenery/gear/decor';
 import { stars } from './rating.js';
 import { createGraniteRock } from 'madness-engine/heroes/rock-granite';
-import { BALL_RADIUS } from 'madness-engine/venue/roll';
+import { BALL_RADIUS } from 'madness-classics/venue/roll';
 import { createExit, createVenueMeshes } from './scenery.js';
 import { GRADES } from './grades.js';
 import { say } from './quips.js';

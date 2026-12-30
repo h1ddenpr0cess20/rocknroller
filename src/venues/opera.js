@@ -1,6 +1,6 @@
-import { digger } from 'madness-engine/venue/dig';
+import { digger } from 'madness-classics/venue/dig';
 import { Venue } from '../venue.js';
-import { backTile, branch, center, facingRot, flat, frontHeading, toBack, wallTile, wash } from 'madness-engine/venue/helpers';
+import { backTile, branch, center, facingRot, flat, frontHeading, toBack, wallTile, wash } from 'madness-classics/venue/helpers';
 
 /**
  * Act 7: The Opera House. Red velvet, gold leaf, damask on the walls and
